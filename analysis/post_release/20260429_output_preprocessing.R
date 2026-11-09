@@ -31,7 +31,7 @@ output_dir <- paste0(
   "20260429_noday0/"
 )
 
-files_to_exclude <- list.files(original_dir, pattern = ".*_collapsed-.*") #exclude old collapsed models
+files_to_exclude <- list.files(original_dir, pattern = "*_collapsed-*") #exclude old collapsed models
 files_to_add <- c() #files from previous request
 
 #Create Folder -----------------------------------------------------------------
