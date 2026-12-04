@@ -34,21 +34,21 @@ plot_aer <- function(outcomes, outcome_group) {
     }
   }
 
-  # Remove 18-49 for Dementia/Parkinson's
-  for (d in c("dem_any", "dem_alz", "dem_vasc", "dem_lb", "park")) {
-    if (d %in% outcomes) {
-      df.loc[df['aer_age'] == "18_49", ] <- list(
-        "prevax",
-        "sub_age_18_49",
-        d,
-        -1,
-        "days_1",
-        1,
-        1,
-        1
-      )
-    }
-  }
+  # # Remove 18-49 for Dementia/Parkinson's
+  # for (d in c("dem_any", "dem_alz", "dem_vasc", "dem_lb", "park")) {
+  #   if (d %in% outcomes) {
+  #     df[df['aer_age'] == "18_49", ] <- list(
+  #       "prevax",
+  #       "sub_age_18_49",
+  #       d,
+  #       -1,
+  #       "days_1",
+  #       1,
+  #       1,
+  #       1
+  #     )
+  #   }
+  # }
 
   # Format aer_age ---------------------------------------------------------------
   print("Format aer_age")
@@ -129,7 +129,7 @@ plot_aer <- function(outcomes, outcome_group) {
     facet_info[j, ]$facet_label <- paste0(
       ifelse(
         facet_info[j, ]$cohort_label ==
-          "Pre-vaccination (Jan 1 2020 - Dec 14 2021)",
+          "Pre-vaccination (Jan 1 2020 - Jun 18 2021)",
         facet_info[j, ]$outcome_label,
         paste0(rep(" ", j), collapse = "")
       ),
